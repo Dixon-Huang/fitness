@@ -44,9 +44,9 @@ h1,h2,h3,p{margin:0}
 .lab b{font-weight:600;font-size:15px;color:var(--t);margin-left:3px}.lab b.lit{color:var(--lt)}
 .empty{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:0 24px 24px}
 /* 训练 */
-.art{flex:1 1 0;min-height:60px;position:relative;overflow:hidden;margin-top:-20px;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 68%,transparent)}
+.art{flex:1 1 0;min-height:60px;position:relative;overflow:hidden;margin-bottom:8px}.art svg.in{animation:inn .5s ease backwards}.b-tgt{fill:none;stroke:var(--lit);stroke-width:4}
 .art svg{position:absolute;inset:0;width:100%;height:100%}
-.wt{display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px;margin-top:-34px;position:relative;flex:none}
+.wt{display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px;position:relative;flex:none}
 .wt .big{font-size:92px;line-height:84px;font-weight:300;letter-spacing:-3px;display:flex;align-items:baseline}
 .wt .big>small{font-size:22px;font-weight:400;letter-spacing:0;margin-left:7px}
 .wt .rt{text-align:right;font-size:15px;line-height:23px;color:var(--s)}
@@ -59,7 +59,7 @@ h1,h2,h3,p{margin:0}
 .sets i{font-style:normal;display:flex;align-items:center;justify-content:center;height:54px;border-radius:25px;box-shadow:inset 0 0 0 1.5px var(--dim);font-size:22px;font-weight:500;color:var(--s);margin-bottom:5px}
 .sets .dn i{background:var(--lit);box-shadow:none;color:var(--on)}.sets .dn.w i{background:var(--line);color:var(--t)}
 .sets .cur{color:var(--lt)}.sets .cur i{box-shadow:inset 0 0 0 2px var(--lit);color:var(--t)}.sets .dn.cur i{box-shadow:0 0 0 2px var(--g),0 0 0 4px var(--lit);color:var(--on)}.sets .dn.w.cur i{color:var(--t)}
-.sets button:last-child{position:sticky;right:-24px;flex:0 0 82px;margin:0 -24px 0 -8px;padding:0 24px 0 8px;background:linear-gradient(90deg,transparent,var(--g) 8px)}.sets button:last-child i{box-shadow:none;background:var(--d)}.sets svg{width:22px;height:22px;fill:var(--s)}
+.sets .pn{position:sticky;right:-24px;flex:none;display:flex;align-items:flex-start;gap:6px;margin:0 -24px 0 -8px;padding:0 24px 0 12px;background:linear-gradient(90deg,transparent,var(--g) 10px)}.sets .pn button{flex:0 0 42px}.sets .pn i{box-shadow:none;background:var(--d);color:var(--t);font-size:24px;font-weight:400;border-radius:21px}
 .step{flex:none;margin:12px 24px 0;display:grid;grid-template-columns:64px 1fr 64px;align-items:center;background:var(--d);border-radius:34px;height:62px}
 .step button{height:62px;font-size:28px;text-align:center}
 .step div{text-align:center;font-size:30px;font-weight:500}.step small{font-size:15px;color:var(--s);margin-left:6px;font-weight:400}
@@ -178,7 +178,7 @@ h2 small{font-weight:400;font-size:14px;color:var(--s);margin-left:10px}
 .done .sets .cur i{animation:cu .6s .15s ease backwards}@keyframes cu{from{box-shadow:inset 0 0 0 1.5px var(--dim);color:var(--s)}}
 .sets .cur.rdy i{animation:rdy 1.4s ease-out}@keyframes rdy{from{box-shadow:inset 0 0 0 2px var(--lit),0 0 0 0 var(--lit)}to{box-shadow:inset 0 0 0 2px var(--lit),0 0 0 9px transparent}}
 /* 翻到背面：转身在 turn.js 里画，这里只管标注 */
-.tcv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+.tcv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .tn .lab,.tn .ld,.tn .ldc{opacity:0;transition:opacity .22s}.turn .lab,.turn .ld,.turn .ldc{animation:inn .55s .1s ease backwards}
 /* 数字、勾选、计时 */
 .wu .big>span,.ru .step .num>span{display:inline-block;animation:nu .3s var(--ez)}@keyframes nu{from{transform:translateY(.16em);opacity:.3}}

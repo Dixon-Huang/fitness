@@ -12,18 +12,18 @@ A.dayPick=function(id){ closeSheet(); A.day(id); };
 A.sheetPush=function(p,a){ closeSheet(); push(p,a); };
 var stV=null,tgT=null;
 V.todayAfter=function(){
-  var e0=document.getElementById('stg0'),W=vw(); if(e0){ e0.innerHTML='<svg width="100%" height="100%" viewBox="60 90 608 760" preserveAspectRatio="xMidYMin slice">'+bodySvg('front',function(){return .5;})+'</svg>'; return; }
-  var el=document.getElementById('stg'); if(!el) return; var H=el.clientHeight,cur=curDay(),G={},ord=[],back=0,front=0,low=0;
-  cur.ex.forEach(function(p){ var e=find(p.n),g=G[e.m]; if(!g){ g=G[e.m]={m:e.m,x:[],s:0}; ord.push(g); } g.x.push(p); g.s+=p.s; if(['upper-back','trapezius','lower-back','gluteal','hamstring'].indexOf(e.m)>=0) back+=p.s; else if(['chest','abs','obliques','biceps','quadriceps','adductors'].indexOf(e.m)>=0) front+=p.s; if(['quadriceps','hamstring','gluteal','adductors','calves'].indexOf(e.m)>=0) low+=p.s; else low-=p.s; });
-  var sd=ui.side||(back>front?'back':'front'),sc=.645*W/390,vx=AXIS[sd]-170,vy=low>0?Math.max(92,Math.min(590,1262-H/sc)):92,X=function(x){return (x-vx)*sc;},Y=function(y){return (y-vy)*sc;};
-  var rows=cur.ex.length,rh=Math.min(46,Math.max(30,(H-10-ord.length*16)/Math.max(1,rows))),x0=W*.6,x1=W-20,y=2;
+  var e0=document.getElementById('stg0'),W=vw(); if(e0){ e0.innerHTML='<svg width="100%" height="100%" viewBox="44 84 640 1264">'+bodySvg('front',function(){return .5;},{gap:7.6,sw:3.2})+'</svg>'; return; }
+  var el=document.getElementById('stg'); if(!el) return; var H=el.clientHeight,cur=curDay(),G={},ord=[],back=0,front=0;
+  cur.ex.forEach(function(p){ var e=find(p.n),g=G[e.m]; if(!g){ g=G[e.m]={m:e.m,x:[],s:0}; ord.push(g); } g.x.push(p); g.s+=p.s; if(['upper-back','trapezius','lower-back','gluteal','hamstring'].indexOf(e.m)>=0) back+=p.s; else if(['chest','abs','obliques','biceps','quadriceps','adductors'].indexOf(e.m)>=0) front+=p.s; });
+  var sd=ui.side||(back>front?'back':'front'),x0=Math.round(W*.625),sc=Math.min((x0-10)/626,(H-4)/1256),cx=sc*313+Math.max(4,(x0-6-sc*626)/2),vx=AXIS[sd]-cx/sc,vy=90-Math.max(2,(H-1256*sc)/2)/sc,X=function(x){return (x-vx)*sc;},Y=function(y){return (y-vy)*sc;};
+  var rows=cur.ex.length,rh=Math.min(46,Math.max(30,(H-10-ord.length*16)/Math.max(1,rows))),x1=W-20,y=2;
   ord.forEach(function(g){ var a=ANCHOR[sd][g.m]; g.a=a&&Y(a[1])>6&&Y(a[1])<H-10?[X(a[0]),Y(a[1])]:null; g.o=a?Y(a[1])-(g.a?24:0):-1; }); ord.sort(function(p,q){return p.o-q.o;});
   ord.forEach(function(g){ g.y=Math.max(y,Math.min(g.o,H)); g.h=g.x.length*rh+10; y=g.y+g.h+6; }); var over=y-6-H,i; if(over>0) for(i=ord.length-1,y=H;i>=0;i--){ ord[i].y=Math.max(0,Math.min(ord[i].y,y-ord[i].h)); y=ord[i].y-6; }
-  var s='<svg width="'+W+'" height="'+H+'"><defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".74" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="url(#fd)"/></mask></defs><g mask="url(#mk)"><g class="bg" style="transform-origin:'+X(AXIS[sd]).toFixed(1)+'px 0"><g transform="scale('+sc+') translate('+(-vx)+' '+(-vy)+')">'
-    +bodySvg(sd,function(m){ return dayLit(G[m]&&G[m].s); },{gap:5.6,sw:2.3,skip:['hands','forearm','feet','ankles']})+'</g></g></g>',t='',li=0;
+  var s='<svg width="'+W+'" height="'+H+'"><g><g class="bg" style="transform-origin:'+X(AXIS[sd]).toFixed(1)+'px 0"><g transform="scale('+sc+') translate('+(-vx)+' '+(-vy)+')">'
+    +bodySvg(sd,function(m){ return dayLit(G[m]&&G[m].s); },{gap:TGgap,sw:TGsw})+'</g></g></g>',t='',li=0;
   ord.forEach(function(g){ s+=(g.a?'<circle class="ldc" cx="'+g.a[0]+'" cy="'+g.a[1]+'" r="3" fill="var(--t)"/><path class="ld" pathLength="1" d="M'+g.a[0]+' '+g.a[1]+'L'+(x0-12)+' '+(g.y+1)+'H'+x1+'"':'<path class="ld" pathLength="1" d="M'+x0+' '+(g.y+1)+'H'+x1+'"')+' fill="none" stroke="var(--t)" stroke-width="1"/>';
     g.x.forEach(function(p,j){ var q=sugOf(p); t+='<button class="lab" style="--i:'+(li++)+';left:'+x0+'px;top:'+(g.y+4+j*rh)+'px;width:'+(x1-x0)+'px;height:'+rh+'px" data-a="push:ex:'+arg(p.n)+'"><span>'+esc(p.n)+(!p.fx&&stuck(S.log,p.n)?'<i class="dot"></i>':'')+'</span><span class="num">'+p.s+' × '+p.lo+(p.hi>p.lo?'–'+p.hi:'')+(q.w!=null?' <b class="'+(q.k==='up'?'lit':'')+'">'+wt(q.w)+' kg</b>':find(p.n).eq==='自重'?' <b>自重</b>':'')+'</span></button>'; }); });
-  el.innerHTML=s+'</svg>'+t; stV={sc:sc,vy:vy,W:W,H:H}; clearTimeout(tgT); if(!TG&&!calm()) tgT=setTimeout(turnWarm,1500);
+  el.innerHTML=s+'</svg>'+t; stV={sc:sc,cx:cx/sc,vy:vy,W:W,H:H}; clearTimeout(tgT); if(!TG&&!calm()) tgT=setTimeout(turnWarm,1500);
 };
 A.day=function(id){ var same=curDay().id===id; ui.day=id; ui.side=null; fx=same?'':'en dy'; render(); };
 function dayStep(d){ var i=S.days.indexOf(curDay()),n=S.days.length; ui.day=S.days[(i+d+n)%n].id; ui.side=null; fx='en '+(d>0?'dl':'dr'); render(); }
@@ -67,36 +67,39 @@ V.train=function(){
   var h='<div class="hd" style="position:relative;z-index:2">'+ib('back','back','返回')+'<h1 data-a="push:ex:'+arg(it.n)+'">'+esc(it.n)+'</h1><button class="num mut" style="height:44px;padding:0 4px" data-a="runList">'+(r.i+1)+' / '+r.items.length+'</button></div>'+(exSet(it.n).note?'<div class="nt"><button data-a="note:'+arg(it.n)+'">'+esc(exSet(it.n).note)+'</button></div>':'')+'<div class="art" id="art"></div>';
   h+='<div class="wt"><button class="big num" data-a="wIn">'+(s.w==null?'<span style="font-size:.6em">'+(e.eq==='自重'?'自重':'—')+'</span>':'<span>'+wt(s.w)+'</span><small>kg</small>')+'</button><div class="rt"><div class="pm"><button data-a="w:-1" aria-label="减重量">−</button><button data-a="w:1" aria-label="加重量">+</button></div>'+plateTxt(s.w,e,bar)+(L?'<span class="num">上次 '+(topW(L)==null?'':wt(topW(L))+' × ')+L.filter(function(x){return x.w===topW(L);}).map(function(x){return x.r;}).join(', ')+'</span>':it.k==='new'?'暂无记录':'')+'</div></div>';
   h+='<div class="sets">'; it.sets.forEach(function(x,j){ if(x.t==='n'||x.t==='f') num++; h+='<button class="'+(x.done?'dn ':'')+(x.t==='w'?'w ':'')+(fxd&&fxd.i===r.i&&fxd.k===j?'pop ':'')+(j===r.k?'cur':'')+'" data-a="set:'+j+'"><i class="num">'+(x.done?x.r:j===r.k||x.t==='w'?(x.t==='f'?'':x.tr):'')+'</i>'+(x.t==='w'?'热身':x.t==='d'?'递减':x.t==='f'?'力竭':num)+'</button>'; });
-  h+='<button data-a="setOpt" aria-label="编辑本组"><i>'+I.dots+'</i></button></div><div class="step"><button data-a="r:-1" aria-label="减一次">−</button><div class="num"><span>'+(s.r!=null?s.r:s.tr)+'</span><small>次</small></div><button data-a="r:1" aria-label="加一次">+</button></div>';
+  h+='<div class="pn"><button data-a="setCut" aria-label="减一组"'+(it.sets.filter(function(x){return x.t!=='w';}).length>1?'':' disabled')+'><i>−</i></button><button data-a="setAdd" aria-label="加一组"><i>+</i></button></div></div><div class="step"><button data-a="r:-1" aria-label="减一次">−</button><div class="num"><span>'+(s.r!=null?s.r:s.tr)+'</span><small>次</small></div><button data-a="r:1" aria-label="加一次">+</button></div>';
   var all=r.items.every(function(x){return undone(x)<0;}),lbl=s.done?(all?'结束训练':'下一组'):'完成'+(s.t==='w'?'热身':s.t==='d'?'递减组':s.t==='f'?'力竭组':'第 '+it.sets.slice(0,r.k+1).filter(function(x){return x.t==='n'||x.t==='f';}).length+' 组');
   h+='<div class="go"><button class="btn pri" data-a="'+(s.done?(all?'finish':'nextSet'):'done')+'">'+lbl+'</button></div><div class="rest"><div class="bar"><i id="rb" style="width:0"></i></div><div class="r"><b class="num" id="rt"></b><i class="kc num" id="kc" style="font-style:normal"></i><span id="rx"></span></div></div>';
   return h;
 };
-var camS=null,artT=null;
+var artM=null,artT=null;
 V.trainAfter=function(a,en){
-  var el=document.getElementById('art'),r=S.run; if(!el||!r) return; clearTimeout(artT); var W=el.clientWidth,H=Math.max(60,el.clientHeight),f=fxd,cnt=function(i){ var k=r.items[i].sets.filter(function(x){return x.t!=='w'&&x.t!=='d';}); return [k.filter(function(x){return x.done;}).length,k.length||1]; };
-  var show=function(i,was,move){ var m=find(r.items[i].n).m,z=zoomBox(m,W/H),u=z.w/316,c=cnt(i),q=c[0]/c[1],p=was==null?q:was/c[1];
-    el.innerHTML='<svg viewBox="'+[z.x,z.y,z.w,z.h].join(' ')+'" preserveAspectRatio="xMidYMid slice">'+bodySvg(z.side,function(x){ return x===m?q:0; },{gap:3.6*u,sw:1.7*u,skip:['hands','head','hair'],was:function(x){ return x===m?p:0; }})+'</svg>';
-    if(move){ var b=camS&&camS.side===z.side&&!en?camS:{x:z.x-z.w*.55,y:z.y-z.h*.55,w:z.w*2.1,h:z.h*2.1}; camMove(el.firstChild,b,z,b===camS?1000:1100); } camS={side:z.side,x:z.x,y:z.y,w:z.w,h:z.h,m:m}; };
+  var el=document.getElementById('art'),r=S.run; if(!el||!r) return; clearTimeout(artT); var f=fxd,cnt=function(i){ var k=r.items[i].sets.filter(function(x){return x.t!=='w'&&x.t!=='d';}); return [k.filter(function(x){return x.done;}).length,k.length||1]; };
+  var show=function(i,was,move){ var m=find(r.items[i].n).m,c=cnt(i),q=c[0]/c[1],p=was==null?q:was/c[1],o={gap:8,sw:3.6,tgt:m,was:function(x){ return x===m?p:0; }};
+    el.innerHTML='<svg viewBox="36 84 1376 1266"'+(move?' class="in"':'')+'>'+['front','back'].map(function(s){ return bodySvg(s,function(x){ return x===m?q:0; },o); }).join('')+'</svg>'; artM=m; };
   if(f&&f.i!==r.i&&!calm()){ show(f.i,f.w?null:cnt(f.i)[0]-1); artT=setTimeout(function(){ if(el.isConnected) show(r.i,null,true); },f.w?0:1250); }
-  else show(r.i,f&&!f.w?cnt(r.i)[0]-1:null,en||(camS&&camS.m!==find(r.items[r.i].n).m)); restUi(true);
+  else show(r.i,f&&!f.w?cnt(r.i)[0]-1:null,en||(artM&&artM!==find(r.items[r.i].n).m)); restUi(true);
 };
 function plateTxt(w,e,bar){ if(w==null||(e.eq!=='杠铃'&&e.eq!=='挂片')) return ''; var p=platesFor(w,bar,S.set.plates); return '<button class="num" data-a="plates">'+(p.side<0?'低于杠铃杆重量':!p.list.length&&p.ok?'空杠':'每侧 '+p.list.map(function(x){return r2(x);}).join(' + ')+(p.ok?'':'，还差 '+r2(p.left)+' kg'))+'</button>'; }
 A.plates=function(){ var it=S.run.items[S.run.i],s=cs(),bar=barOf(it.n),p=platesFor(s.w,bar,S.set.plates),x=96,h='<svg width="100%" height="150" viewBox="0 0 342 150" aria-hidden="true"><rect y="70" width="90" height="10" fill="var(--dim)"/><rect x="84" y="56" width="10" height="38" rx="2" fill="var(--s)"/><rect x="94" y="66" width="200" height="18" rx="2" fill="var(--dim)"/>';
   p.list.forEach(function(q){ var H=q>=15?136:q>=10?120:q>=5?92:q>=2.5?70:54,w=q>=20?26:q>=10?22:q>=5?18:14; h+='<rect x="'+x+'" y="'+(75-H/2)+'" width="'+w+'" height="'+H+'" rx="4" fill="var(--lit)"/><text transform="translate('+(x+w/2+4.5)+' 75) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on)" class="num">'+q+'</text>'; x+=w+3; });
   sheet('<h3 class="num">'+wt(s.w)+' kg</h3>'+h+'</svg><label>杠铃杆重量 kg</label><div class="seg">'+[0,10,15,20,25].map(function(b){return '<button class="num '+(b===bar?'on':'')+'" data-a="bar:'+b+'">'+b+'</button>';}).join('')+'</div>'); };
 A.bar=function(b){ var n=S.run.items[S.run.i].n; (S.ex[n]=S.ex[n]||{}).bar=+b; save(); render(); A.plates(); };
-A.set=function(j){ S.run.k=+j; saveLocal(); render(); };
+// 点别的组是换过去，再点一次当前这组是改它的类型或删掉它
+A.set=function(j){ if(+j===S.run.k){ A.setOpt(); return; } S.run.k=+j; saveLocal(); render(); };
 A.r=function(d){ fx=+d>0?'ru':'rd_'; var s=cs(); if(s.r!=null) s.r=Math.max(0,s.r+ +d); else s.tr=Math.max(0,s.tr+ +d); saveLocal(); render(); };
 function setW(w){ var r=S.run,it=r.items[r.i],s=cs(),old=s.w; s.w=w; if(s.t==='n'&&!s.done) it.sets.forEach(function(x,j){ if(j>r.k&&!x.done&&(x.t==='n'||x.t==='f')&&x.w===old) x.w=w; }); saveLocal(); render(); }
 A.w=function(d){ fx=+d>0?'wu':'wd'; var it=S.run.items[S.run.i],s=cs(),st=stepOf(it.n,s.w)||2.5; d=+d; if(s.w==null){ if(d>0) setW(st); return; } if(d<0) st=stepOf(it.n,s.w-.01)||2.5; setW(Math.max(0,r2(s.w+d*st))||null); };
 A.wIn=function(){ var s=cs(); sheet('<h3>重量 kg</h3><input id="wv" inputmode="decimal" value="'+(s.w==null?'':s.w)+'"><button class="btn pri" data-a="ok">确定</button>',function(a,v){ var w=numv(v.wv); if(w!=null&&(w<0||w>600)) return false; setW(w||null); }); var i=document.getElementById('wv'); i.focus(); i.select(); };
-A.setOpt=function(){ var s=cs(),it=S.run.items[S.run.i]; sheet('<button class="btn" data-a="so:setAdd">添加一组</button><button class="btn" data-a="so:setDrop">添加递减组</button>'+(s.t==='n'||s.t==='f'?'<button class="btn" data-a="so:setFail">'+(s.t==='f'?'取消力竭组':'标记为力竭组')+'</button>':'')+(it.sets.length>1?'<button class="btn line" data-a="so:setDel">删除本组</button>':'')); };
+A.setOpt=function(){ var s=cs(),it=S.run.items[S.run.i]; sheet('<h3>'+(s.t==='w'?'热身组':s.t==='d'?'递减组':'第 '+it.sets.slice(0,S.run.k+1).filter(function(x){return x.t==='n'||x.t==='f';}).length+' 组')+'</h3><button class="btn" data-a="so:setDrop">添加递减组</button>'+(s.t==='n'||s.t==='f'?'<button class="btn" data-a="so:setFail">'+(s.t==='f'?'取消力竭组':'标记为力竭组')+'</button>':'')+(it.sets.length>1?'<button class="btn line" data-a="so:setDel">删除本组</button>':'')); };
 A.so=function(a){ closeSheet(); A[a](); };
-A.setAdd=function(){ var it=S.run.items[S.run.i],L=it.sets[it.sets.length-1],n=it.sets.filter(function(x){return x.t==='n';}).pop()||L; it.sets.push({w:n.w,r:null,tr:n.r!=null?n.r:n.tr,t:'n'}); if(cs().done) S.run.k=it.sets.length-1; saveLocal(); render(); };
+A.setAdd=function(){ var it=S.run.items[S.run.i],L=it.sets[it.sets.length-1],n=it.sets.filter(function(x){return x.t==='n';}).pop()||L; it.sets.push({w:n.w,r:null,tr:n.r!=null?n.r:n.tr,t:'n'}); if(cs().done) S.run.k=it.sets.length-1; saveLocal(); render(); var x=document.querySelector('.sets'); if(x) x.scrollLeft=1e4; };
 A.setDrop=function(){ var r=S.run,it=r.items[r.i],s=cs(); if(s.w==null){ toast('请先填写重量'); return; } it.sets.splice(r.k+1,0,{w:dropW(s.w,stepOf(it.n,s.w)),r:null,tr:s.r!=null?s.r:s.tr,t:'d'}); if(s.done){ r.k++; r.rest=null; } saveLocal(); render(); };
 A.setFail=function(){ var s=cs(); if(s.t==='w'||s.t==='d') return; s.t=s.t==='f'?'n':'f'; saveLocal(); render(); };
-A.setDel=function(){ var r=S.run,it=r.items[r.i],k=r.k,s=it.sets.splice(k,1)[0]; if(r.k>=it.sets.length) r.k=it.sets.length-1; saveLocal(); render(); toast('已删除',function(){ it.sets.splice(k,0,s); r.k=k; saveLocal(); render(); }); };
+function cutSet(k){ var r=S.run,it=r.items[r.i],k0=r.k,s=it.sets.splice(k,1)[0]; if(r.k>=it.sets.length) r.k=it.sets.length-1; saveLocal(); render(); return function(){ it.sets.splice(k,0,s); r.k=k0; saveLocal(); render(); }; }
+A.setDel=function(){ toast('已删除',cutSet(S.run.k)); };
+// 减一组：去掉最后一组。做完的组有记录，给撤销
+A.setCut=function(){ var it=S.run.items[S.run.i],k=it.sets.length-1,dn=it.sets[k].done,u; if(it.sets.filter(function(x){return x.t!=='w';}).length<2) return; u=cutSet(k); if(dn) toast('已删除',u); };
 function grpRange(r,i){ var a=i,b=i; while(a>0&&r.items[a-1].ss) a--; while(r.items[b].ss&&r.items[b+1]) b++; return [a,b]; }
 function doneN(it){ return it.sets.filter(function(x){return x.done&&x.t!=='d';}).length; }
 function advance(r){ // 下一组在哪，以及要不要先休息
