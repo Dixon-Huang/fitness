@@ -30,7 +30,7 @@ A.rename=function(n){ sheet('<h3>重命名</h3><input id="nm" maxlength="24" val
 // ---- 设置 ----
 V.set=function(){ var s=S.set,seg=function(k,o){ return '<div class="seg" style="width:190px">'+o.map(function(x){return '<button class="'+(s[k]===x[0]?'on':'')+'" data-a="sv:'+k+':'+arg(JSON.stringify(x[0]))+'">'+x[1]+'</button>';}).join('')+'</div>'; },row=function(l,c){ return '<div class="row"><b>'+l+'</b>'+c+'</div>'; };
   return hd('设置')+'<div class="scroll"><h2 style="margin-top:0">训练</h2>'+row('训练频率',seg('gap',[[1,'每天'],[2,'隔天'],[3,'隔两天']]))+row('提示音',seg('sound',[[true,'开'],[false,'关']]))+'<button class="row" data-a="platesSet"><b>杠铃片</b><span class="v num" style="font-size:15px">'+s.plates.join(' ')+'</span></button><h2>饮食</h2>'+cnt('每周食堂用餐',s.mensa+' 次','setMensa')+row('米饭',seg('rice',[['b','糙米 + 大米'],['w','大米']]))+cnt('每份米（生重）',s.riceG+' g','gRice')+row('清单含早餐',seg('brk',[[true,'开'],[false,'关']]))+row('巴符州节假日',seg('hol',[[true,'开'],[false,'关']]))
-  +'<h2>数据</h2><button class="row" data-a="exp"><b>导出备份</b><span class="v">'+(S.lastBackup?md(S.lastBackup):'')+'</span></button><button class="row" data-a="imp"><b>导入备份或 Orbit 数据</b><span></span></button><button class="row" data-a="wipe"><b>清空数据</b><span></span></button></div>'; };
+  +'<h2>数据</h2><button class="row" data-a="exp"><b>导出备份</b><span class="v">'+(S.lastBackup?md(S.lastBackup):'')+'</span></button><button class="row" data-a="imp"><b>导入数据</b><span></span></button><button class="row" data-a="wipe"><b>清空数据</b><span></span></button></div>'; };
 A.setMensa=function(d){ S.set.mensa=Math.max(0,Math.min(10,S.set.mensa+ +d)); save(); render(); };
 A.sv=function(k,v){ S.set[k]=JSON.parse(v); save(); render(); };
 // ---- 记身体数据：自带数字键，不弹键盘。连着按 706 162 563 就是 70.6、16.2、56.3，填满一格自动跳下一格 ----

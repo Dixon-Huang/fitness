@@ -1,7 +1,7 @@
 // 今天、计划、训练
 var TPL=[{name:'推',ex:[['杠铃卧推',4,5,8],['上斜哑铃卧推',3,6,10],['哑铃推肩',3,6,8],['哑铃侧平举',3,8,12],['三头下压',3,6,10]]},{name:'拉',ex:[['高位下拉',4,6,10],['坐姿划船',3,8,12],['反向飞鸟',3,8,12],['哑铃弯举',3,8,12]]},{name:'腿',ex:[['深蹲',4,5,8],['腿举',3,6,10],['腿弯举',3,6,10],['提踵',3,8,12],['器械卷腹',3,6,10]]},{name:'上肢',ex:[['上斜器械推胸',3,6,8],['对握把手高位下拉',3,6,10],['哑铃侧平举',4,8,12],['二头弯举',2,6,10],['三头下压',2,6,10]]}];
 V.today=function(){
-  if(!S.days.length) return '<div class="stage" id="stg0"></div><div class="empty" style="flex:none"><button class="btn pri" data-a="imp">导入备份或 Orbit 数据</button><button class="btn" data-a="tpl">使用推拉腿模板</button><button class="btn" data-a="dayNew">新建计划</button></div>';
+  if(!S.days.length) return '<div class="stage" id="stg0"></div><div class="empty" style="flex:none"><button class="btn pri" data-a="begin">开始</button><button class="btn" data-a="imp">导入数据</button></div>';
   var cur=curDay(),st=restDay(),w=S.run?(S.run.day===cur.id?'进行中':''):cur!==S.days[S.next%S.days.length]?'':st?'下次：'+dayTxt(addD(lastLog().date,S.set.gap)):'今日训练';
   return '<div class="tt'+(cur.name.length>3?' lg_':'')+'"><button data-a="days" aria-label="选择训练日"><b>'+esc(cur.name)+'</b>'+I.down+'</button><span>'+w+'</span>'+ib('bw','scale','记录身体数据')+'</div><div class="stage" id="stg" data-a="flip"></div><div class="foot" style="padding-bottom:0">'+(S.run?'<button class="btn pri" data-a="resume">继续训练'+(S.run.day!==cur.id?' '+esc(S.run.name):'')+'</button>':'<button class="btn '+(st?'':'pri')+'" data-a="start:'+arg(cur.id)+'"'+(cur.ex.length?'':' disabled')+'>开始训练</button>')+'</div>';
 };
@@ -32,7 +32,8 @@ A.flip=function(){ var bk=(ui.side||curSide())==='back',to=bk?'front':'back',st=
 function dayLit(s){ return s?Math.min(1,.4+s/12):0; }
 function curDay(){ return dayById(ui.day)||(S.run&&dayById(S.run.day))||S.days[S.next%S.days.length]; }
 function curSide(){ var c=curDay(),b=0,f=0; c.ex.forEach(function(p){ var m=find(p.n).m; if(sideOf(m)==='back') b+=p.s; else if(m!=='deltoids'&&m!=='triceps'&&m!=='calves') f+=p.s; }); return b>f?'back':'front'; }
-A.tpl=function(){ S.days=TPL.map(function(d,i){ return {id:'d'+i,name:d.name,ex:d.ex.map(function(e){return {n:e[0],s:e[1],lo:e[2],hi:e[3],w:null};})}; }); S.next=0; save(); render(); };
+A.begin=function(){ sheet('<h3>选择计划</h3><div><button class="row" data-a="tpl"><b>推拉腿</b><span class="v">'+TPL.map(function(d){return d.name;}).join('、')+'</span></button><button class="row" data-a="dayNew"><b>自己新建</b><span></span></button></div>'); };
+A.tpl=function(){ closeSheet(); S.days=TPL.map(function(d,i){ return {id:'d'+i,name:d.name,ex:d.ex.map(function(e){return {n:e[0],s:e[1],lo:e[2],hi:e[3],w:null};})}; }); S.next=0; save(); render(); };
 A.dayNew=function(){ sheet('<h3>新建训练日</h3><input id="nm" maxlength="8" placeholder="名称"><button class="btn pri" data-a="ok">添加</button>',function(a,v){ var n=v.nm.trim(); if(!n) return false; var id='d'+Date.now().toString(36); S.days.push({id:id,name:n,ex:[]}); save(); ui.day=id; nav.stack=[{p:'plan',a:id}]; render(); }); };
 // ---- 计划 ----
 V.plan=function(id){

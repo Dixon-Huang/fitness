@@ -1,5 +1,5 @@
 @font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(../fonts/hanken.woff2) format("woff2")}
-:root{--ez:cubic-bezier(.3,.5,.05,1);--ed:cubic-bezier(.25,.6,.2,1);--g:#1F57B8;--d:#15439A;--dim:#7199E2;--base:#2660C2;--skin:#3870D0;--lit:#FFB066;--lt:#FFC68C;--on:#0E3377;--t:#F8FBFF;--s:#D2E0FA;--line:#4C80D8;--bad:#FFB4A3;--st:env(safe-area-inset-top,0px);--sb:max(env(safe-area-inset-bottom,0px),14px);color-scheme:dark}
+:root{--ez:cubic-bezier(.3,.5,.05,1);--ed:cubic-bezier(.25,.6,.2,1);--g:#1F57B8;--d:#15439A;--bar:#1B4EA8;--bl:#2F67C8;--dim:#7199E2;--base:#2660C2;--skin:#3870D0;--lit:#FFB066;--lt:#FFC68C;--on:#0E3377;--t:#F8FBFF;--s:#D2E0FA;--line:#4C80D8;--bad:#FFB4A3;--st:env(safe-area-inset-top,0px);--sb:max(env(safe-area-inset-bottom,0px),14px);color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--g)}
@@ -18,8 +18,8 @@ h1,h2,h3,p{margin:0}
 .ic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;color:var(--s)}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hd .ic:first-child{margin-left:-12px}.hd .ic:last-child{margin-right:-12px}
-.tabs{position:relative;margin-top:9px;flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px var(--sb)}
-.tabs button{height:46px;font-size:15px;text-align:center;color:var(--s)}
+.tabs{position:relative;flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px max(env(safe-area-inset-bottom,0px) - 14px,6px);background:var(--bar);box-shadow:0 -1px 0 var(--bl)}.foot+.tabs{margin-top:16px}
+.tabs button{height:50px;padding-top:3px;font-size:15px;text-align:center;color:var(--s)}
 .tabs .on{color:var(--lt);font-weight:700}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;height:58px;border-radius:29px;font-size:18px;font-weight:700;background:var(--d);color:var(--t);text-align:center;flex:none}
 .btn.pri{background:var(--lit);color:var(--on)}
@@ -148,6 +148,8 @@ h2 small{font-weight:400;font-size:14px;color:var(--s);margin-left:10px}
 .nt{position:relative;height:0;z-index:2;margin:0 24px;flex:none}.nt button{font-size:14px;line-height:19px;color:var(--t);max-height:40px;overflow:hidden;display:block}
 .cu{font-variant-numeric:tabular-nums}
 /* 动画：换页时一次（.en），操作后一次 */
+/* iOS 26 起，主屏幕版的顶部要有一条不透明、至少 12px 高、通栏的固定条，系统才不会把页面顶部弄糊；也不能用 black-translucent */
+#edge{display:none;position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),12px);background-color:var(--g);z-index:10}.sa #edge{display:block}@media (display-mode:standalone){#edge{display:block}}
 #was{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:6;pointer-events:none;overflow:hidden}#was:empty{display:none}#was .view{background:none}
 .mo{position:fixed;z-index:8;pointer-events:none;transform-origin:0 0;will-change:transform}
 /* 旧页先淡完（140 毫秒），新页再淡入，两页的字不叠在一起；位移只给方向，不抢眼 */
