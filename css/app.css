@@ -53,13 +53,13 @@ h1,h2,h3,p{margin:0}
 .wt .rt button{display:block;margin-left:auto;color:var(--t)}
 .pm{display:flex;gap:8px;margin-bottom:8px;justify-content:flex-end}
 .pm button{width:48px;height:44px;border-radius:22px;background:var(--d);font-size:24px;text-align:center;line-height:42px;color:var(--t)}
-.sets{flex:none;display:flex;gap:8px;overflow-x:auto;padding:16px 24px 0;scrollbar-width:none}
+.srow{flex:none;display:flex;align-items:flex-start;padding-right:24px}.sets{flex:1 1 0;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:16px 8px 0 24px;scrollbar-width:none}
 .sets::-webkit-scrollbar{display:none}
-.sets button{flex:0 0 50px;text-align:center;font-size:13px;color:var(--s);line-height:18px}
+.sets button{flex:0 1 50px;min-width:34px;padding:0;white-space:nowrap;text-align:center;font-size:13px;color:var(--s);line-height:18px}
 .sets i{font-style:normal;display:flex;align-items:center;justify-content:center;height:54px;border-radius:25px;box-shadow:inset 0 0 0 1.5px var(--dim);font-size:22px;font-weight:500;color:var(--s);margin-bottom:5px}
 .sets .dn i{background:var(--lit);box-shadow:none;color:var(--on)}.sets .dn.w i{background:var(--line);color:var(--t)}
 .sets .cur{color:var(--lt)}.sets .cur i{box-shadow:inset 0 0 0 2px var(--lit);color:var(--t)}.sets .dn.cur i{box-shadow:0 0 0 2px var(--g),0 0 0 4px var(--lit);color:var(--on)}.sets .dn.w.cur i{color:var(--t)}
-.sets .pn{position:sticky;right:-24px;flex:none;display:flex;align-items:flex-start;gap:6px;margin:0 -24px 0 -8px;padding:0 24px 0 12px;background:linear-gradient(90deg,transparent,var(--g) 10px)}.sets .pn button{flex:0 0 42px}.sets .pn i{box-shadow:none;background:var(--d);color:var(--t);font-size:24px;font-weight:400;border-radius:21px}
+.pn{flex:none;display:flex;gap:6px;padding:16px 0 0 10px}.pn button{flex:0 0 42px;padding:0}.pn i{font-style:normal;display:flex;align-items:center;justify-content:center;height:54px;border-radius:21px;background:var(--d);color:var(--t);font-size:24px}
 .step{flex:none;margin:12px 24px 0;display:grid;grid-template-columns:64px 1fr 64px;align-items:center;background:var(--d);border-radius:34px;height:62px}
 .step button{height:62px;font-size:28px;text-align:center}
 .step div{text-align:center;font-size:30px;font-weight:500}.step small{font-size:15px;color:var(--s);margin-left:6px;font-weight:400}
@@ -158,9 +158,9 @@ h2 small{font-weight:400;font-size:14px;color:var(--s);margin-left:10px}
 .o-pu{animation:out .14s ease-in both,tol .14s ease-in both}.o-po{animation:out .14s ease-in both,tor .14s ease-in both}
 .view.pu{animation:inn .38s .12s ease backwards,fr .62s .1s var(--ez) backwards}.view.po{animation:inn .38s .12s ease backwards,fl_ .62s .1s var(--ez) backwards}
 .o-ta>*,.o-dy>*,.o-dl>*,.o-dr>*,.o-sw>*,.o-sp>*,.o-cm>*{visibility:hidden}.o-cm .calm{visibility:visible;animation:out .14s ease-in both}.cm .calm{animation:inn .42s .12s ease backwards}
-.o-ta>*:not(.tabs),.o-dy>.tt,.o-dy>.stage,.o-dl>.tt,.o-dl>.stage,.o-dr>.tt,.o-dr>.stage,.o-sw>.hd,.o-sw>.wt,.o-sw>.sets,.o-sp>.scroll{visibility:visible;animation:out .14s ease-in both}
+.o-ta>*:not(.tabs),.o-dy>.tt,.o-dy>.stage,.o-dl>.tt,.o-dl>.stage,.o-dr>.tt,.o-dr>.stage,.o-sw>.hd,.o-sw>.wt,.o-sw>.srow,.o-sp>.scroll{visibility:visible;animation:out .14s ease-in both}
 .o-dl>.tt,.o-dl>.stage{animation:out .14s ease-in both,tol .14s ease-in both!important}.o-dr>.tt,.o-dr>.stage{animation:out .14s ease-in both,tor .14s ease-in both!important}
-.view.ta>*:not(.tabs),.dy>.tt,.dy>.stage,.sw>.hd,.sw>.wt,.sw>.sets,.sp>.scroll{animation:inn .42s .12s ease backwards}
+.view.ta>*:not(.tabs),.dy>.tt,.dy>.stage,.sw>.hd,.sw>.wt,.sw>.srow,.sp>.scroll{animation:inn .42s .12s ease backwards}
 .dl>.tt,.dl>.stage{animation:inn .4s .12s ease backwards,fr .66s .1s var(--ez) backwards}.dr>.tt,.dr>.stage{animation:inn .4s .12s ease backwards,fl_ .66s .1s var(--ez) backwards}
 .tabs u{position:absolute;top:0;left:12px;width:calc((100% - 24px)/3);height:5px;transform:translateX(calc(var(--b)*100%));animation:tab .5s var(--ez)}.tabs u::before{content:"";display:block;width:28px;height:5px;margin:0 auto;background:repeating-linear-gradient(90deg,var(--lit) 0 1.5px,transparent 1.5px 4.4px)}
 @keyframes tab{from{transform:translateX(calc(var(--a)*100%))}}.ta .tabs button{animation:tc .4s ease}@keyframes tc{from{color:var(--s)}}
@@ -205,5 +205,5 @@ h2 small{font-weight:400;font-size:14px;color:var(--s);margin-left:10px}
 #sheet p,.ghost p{font-size:15px;color:var(--s)}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 58px);transform:translate(-50%,-10px);background:var(--t);color:var(--d);font-size:15px;padding:10px 18px;border-radius:22px;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s var(--ez);z-index:30;white-space:nowrap;max-width:92vw;display:flex;gap:14px}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{font-weight:700}
-@media (max-height:700px){.wt .big{font-size:70px;line-height:64px}.sets i{height:46px}.btn{height:52px}.step,.step button{height:54px}.rest .r{height:54px}.day{min-height:54px}.day button{min-height:50px}}
+@media (max-height:700px){.wt .big{font-size:70px;line-height:64px}.sets i,.pn i{height:46px}.btn{height:52px}.step,.step button{height:54px}.rest .r{height:54px}.day{min-height:54px}.day button{min-height:50px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
