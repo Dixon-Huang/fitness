@@ -23,13 +23,16 @@ function lastEat(id,past){ for(var i=past.length-1;i>=0;i--) if(past[i].d===id) 
 function byOld(ids,past,seed){ var h=function(k){ var x=seed; for(var i=0;i<k.length;i++) x=(x*31+k.charCodeAt(i))%9973; return x; }; return ids.slice().sort(function(a,b){ var x=lastEat(a,past),y=lastEat(b,past); return x<y?-1:x>y?1:h(a)-h(b); }); }
 // 前两道用鲜肉，买完两天内做掉；后面的全用冷冻和耐放的，什么时候做都行，也不用化冻
 function slotFit(i,left,D){ return function(r){ return r.s===(i<2?'A':'B')&&(i===0&&left===3?r.q===3:true)&&(!D.length||r.v!==RECIPES[D[D.length-1]].v); }; }
+// 最久没吃的两道里，挑要多买的东西最少的
+function fewNew(L,D){ if(!D.length) return L[0]; var h={}; D.forEach(function(d){ for(var k in RECIPES[d].ing) h[k]=1; }); var c=function(d){ return Object.keys(RECIPES[d].ing).filter(function(k){return !h[k]&&HOME.indexOf(k)<0&&k!=='ei';}).length; }; return L.slice(0,2).reduce(function(a,b){return c(b)<c(a)?b:a;}); }
 // 吃 n 天要多少：每天两顿，减去食堂和家里已有的
 function needs(n,set,home){ var m=Math.round((set&&set.mensa!=null?set.mensa:3)*n/7),need=Math.max(2,2*n-m-(home||0)),q=need>=6?Math.min(4,Math.round(need*.22)):need>=4?1:0; return {need:need,q:q,p:need-q}; }
-var QSEQ=['dump','nood','dump','rice','nood'];
+// 应急的每次只配两三种，清单不会变长；每次买菜换一组
+var QSEQ=[['dump','nood','dump','rice','nood'],['dump','ram','dump','rice','ram'],['dump','tnood','dump','rice','tnood'],['cake','nood','cake','rice','nood'],['dump','tuna','dump','nood','tuna']];
 function menuFor(n,set,home,past,seed,keep){
   var w=needs(n,set,home),D=[],sum=0,i=0; (keep||[]).forEach(function(d){ if(sum<w.p&&RECIPES[d]){ D.push(d); sum+=RECIPES[d].q; } });
-  while(w.p-sum>1&&D.length<8){ var f=slotFit(D.length,w.p-sum,D),all=Object.keys(RECIPES).filter(function(k){return D.indexOf(k)<0;}),c=all.filter(function(k){return f(RECIPES[k]);}); var nk=c.filter(function(k){return !KIND[k]||!D.some(function(x){return KIND[x]===KIND[k];});}); if(nk.length) c=nk; if(!c.length) c=all; var d=byOld(c,past||[],seed+D.length*7)[0]; D.push(d); sum+=RECIPES[d].q; if(++i>12) break; }
-  return {d:D,q:QSEQ.slice(0,Math.min(5,Math.max(0,w.need-sum)))};
+  while(w.p-sum>1&&D.length<8){ var f=slotFit(D.length,w.p-sum,D),all=Object.keys(RECIPES).filter(function(k){return D.indexOf(k)<0;}),c=all.filter(function(k){return f(RECIPES[k]);}); var nk=c.filter(function(k){return !KIND[k]||!D.some(function(x){return KIND[x]===KIND[k];});}); if(nk.length) c=nk; if(!c.length) c=all; var d=fewNew(byOld(c,past||[],seed+D.length*7),D); D.push(d); sum+=RECIPES[d].q; if(++i>12) break; }
+  return {d:D,q:QSEQ[Math.abs(seed||0)%QSEQ.length].slice(0,Math.min(5,Math.max(0,w.need-sum)))};
 }
 // ---- 清单 ----
 function has(have,k){ var v=have&&have[k]; return v==null?HOME.indexOf(k)>=0:!!v; }

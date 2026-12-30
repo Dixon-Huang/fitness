@@ -3,19 +3,19 @@
 // 食材：[中文, 德语, 货架, 每 100 g（或每个）蛋白质克数, 单位, 买的时候取整, 买不到时换什么]
 var ING={
  tom:['番茄','Tomaten','蔬菜',1,'g',100,'罐头番茄块 gehackte Tomaten'],pap:['彩椒','Paprika','蔬菜',1,'g',100,'尖椒 Spitzpaprika'],spot:['小土豆','Drillinge','蔬菜',2,'g',500,'普通土豆 Kartoffeln（切 3 厘米块）'],mush:['蘑菇片','Champignons, geschnitten','蔬菜',3,'g',250,'整个蘑菇 Champignons（掰开）'],
- strip:['鸡肉条','Hähnchen\u00adgeschnetzeltes','肉和豆腐',22,'g',50,'火鸡肉条 Putengeschnetzeltes'],drum:['鸡小腿','Hähnchen-Unterkeulen','肉和豆腐',12,'g',100,'整鸡腿 Hähnchenschenkel（多炸 5 分钟）'],mince:['牛肉末','Rinderhackfleisch','肉和豆腐',19,'g',50,'混合肉末 gemischtes Hackfleisch'],tofu:['豆腐','Tofu natur','肉和豆腐',13,'g',200,''],
- wok:['冷冻炒菜包','Asia-Gemüse, tiefgekühlt','冷冻',2,'g',100,'其他冷冻杂菜 Pfannengemüse（不带酱料）'],brof:['冷冻西兰花','Brokkoli, tiefgekühlt','冷冻',3,'g',100,'冷冻花椰菜 Blumenkohl'],pea:['冷冻豌豆','Erbsen, tiefgekühlt','冷冻',5,'g',100,'冷冻玉米 Mais'],sal:['冷冻三文鱼','Lachsfilet, tiefgekühlt','冷冻',20,'g',125,'冷冻鳕鱼 Kabeljaufilet'],shr:['冷冻虾仁','Garnelen, tiefgekühlt','冷冻',18,'g',50,''],
+ strip:['鸡肉条','Hähnchen\u00adgeschnetzeltes','肉和豆腐',22,'g',50,'火鸡肉条 Putengeschnetzeltes'],drum:['鸡小腿','Hähnchen-Unterkeulen','肉和豆腐',12,'g',100,'整鸡腿 Hähnchenschenkel（多炸 5 分钟）'],mince:['牛肉末','Rinderhackfleisch','肉和豆腐',19,'g',50,'混合肉末 gemischtes Hackfleisch'],beef:['牛肉条','Rinder\u00adgeschnetzeltes','肉和豆腐',21,'g',50,'鸡肉条 Hähnchengeschnetzeltes（炒到完全变白）'],tofu:['豆腐','Tofu natur','肉和豆腐',13,'g',200,''],
+ wok:['冷冻炒菜包','Asia-Gemüse, tiefgekühlt','冷冻',2,'g',100,'其他冷冻杂菜 Pfannengemüse（不带酱料）'],brof:['冷冻西兰花','Brokkoli, tiefgekühlt','冷冻',3,'g',100,'冷冻花椰菜 Blumenkohl'],pea:['冷冻豌豆','Erbsen, tiefgekühlt','冷冻',5,'g',100,'冷冻玉米 Mais'],sal:['冷冻三文鱼','Lachsfilet, tiefgekühlt','冷冻',20,'g',125,'冷冻鳕鱼 Kabeljaufilet'],cod:['冷冻鳕鱼','Kabeljaufilet, tiefgekühlt','冷冻',17,'g',100,'冷冻青鳕 Seelachsfilet'],ball:['冷冻肉丸','Hackbällchen, tiefgekühlt','冷冻',14,'g',100,'Köttbullar（冷藏柜）'],bean:['冷冻豆角','Grüne Bohnen, tiefgekühlt','冷冻',2,'g',100,'冷冻豌豆 Erbsen'],shr:['冷冻虾仁','Garnelen, tiefgekühlt','冷冻',18,'g',50,''],
  ei:['鸡蛋','Eier','蛋奶',6.5,'个',10,''],mil:['牛奶','Milch','蛋奶',3.4,'ml',1000,''],bro:['面包','Brot','蛋奶',8,'袋',1,''],
- rb:['糙米','Naturreis','主食',7.5,'g',500,''],rw:['大米','Reis','主食',7,'g',500,''],corn:['玉米罐头','Mais, Dose','主食',3,'g',150,'冷冻豌豆 Erbsen'],
+ rb:['糙米','Naturreis','主食',7.5,'g',500,''],rw:['大米','Reis','主食',7,'g',500,''],corn:['玉米罐头','Mais, Dose','主食',3,'g',150,'冷冻豌豆 Erbsen'],tcan:['番茄罐头','Gehackte Tomaten, Dose','主食',1,'g',400,'新鲜番茄 Tomaten（切块）'],tuna:['金枪鱼罐头','Thunfisch im eigenen Saft','主食',26,'罐',1,''],
  soy:['生抽','Sojasauce','调料',0,'',1,''],oil:['油','Rapsöl','调料',0,'',1,''],salt:['盐','Salz','调料',0,'',1,''],sug:['糖','Zucker','调料',0,'',1,''],pep:['黑胡椒','Pfeffer','调料',0,'',1,''],cum:['孜然','Kreuzkümmel','调料',0,'',1,'烧烤料 Grillgewürz'],
- dum:['速冻水饺','','亚洲超市',8,'g',100,'德式饺子 Maultaschen'],nud:['挂面','','亚洲超市',12,'g',500,'Mie-Nudeln（普通超市）'],lap:['腊肠','','亚洲超市',20,'g',50,'Cabanossi（普通超市）'],oys:['蚝油','','亚洲超市',0,'',1,'可省略，生抽多加半勺'],doub:['豆瓣酱','','亚洲超市',0,'',1,'Sambal Oelek（普通超市）'],cur:['咖喱块','','亚洲超市',0,'',1,'咖喱粉 Currypulver + 椰奶 Kokosmilch']
+ dum:['速冻水饺','','亚洲超市',8,'g',100,'德式饺子 Maultaschen'],nud:['挂面','','亚洲超市',12,'g',500,'Mie-Nudeln（普通超市）'],ram:['方便面','','亚洲超市',8,'袋',1,'Instant-Nudeln（普通超市）'],cake:['年糕片','','亚洲超市',4,'g',200,'挂面'],kim:['韩式泡菜','Kimchi','亚洲超市',2,'g',100,'酸菜 Sauerkraut（多加半勺糖）'],lap:['腊肠','','亚洲超市',20,'g',50,'Cabanossi（普通超市）'],oys:['蚝油','','亚洲超市',0,'',1,'可省略，生抽多加半勺'],doub:['豆瓣酱','','亚洲超市',0,'',1,'Sambal Oelek（普通超市）'],cur:['咖喱块','','亚洲超市',0,'',1,'咖喱粉 Currypulver + 椰奶 Kokosmilch']
 };
 var AISLE=['蔬菜','肉和豆腐','冷冻','蛋奶','主食','调料','亚洲超市'];
-var MEAT=['strip','drum','mince'];
+var MEAT=['strip','drum','mince','beef'];
 // 家里一直有的：米和调料默认不进清单，点了“用完了”才进。咖喱块做一次就用掉，算主料
 var HOME=['rb','rw','soy','oil','salt','sug','pep','cum','oys','doub'];
 // 主料是哪一类，后几道尽量不重样
-var KIND={sal:'鱼',salr:'鱼',segg:'虾',shr:'虾',tegg:'蛋',lap:'腊肠'};
+var KIND={sal:'鱼',salr:'鱼',segg:'虾',shr:'虾',tegg:'蛋',lap:'腊肠',cod:'鱼',cshr:'虾',pshr:'虾',tsoup:'蛋',lpot:'腊肠',ktofu:'豆腐',ctofu:'豆腐'};
 // 每道：n 名字，s A 用鲜肉（买完两天内做）/ B 食材耐放，v 用什么做，q 份数，m 动手几分钟，pot 米饭一起煮
 // st 步骤 [一句话, 计时几分钟, 计时到一半提醒什么]，ok 做到什么样。{x} 换成总量，[ ] 里是要量的东西
 var RECIPES={
@@ -46,7 +46,35 @@ var RECIPES={
  segg:{n:'虾仁豌豆炒蛋',s:'B',v:'灶',q:2,m:8,ing:{shr:125,pea:100,ei:2},sea:['oil','salt'],st:[
   ['{ei} 鸡蛋加 [半小勺盐] 打散'],['锅中放 [1 勺油]，大火炒 {shr} 冷冻虾仁和 {pea} 豌豆，无需解冻，至水干、虾仁变红'],['倒入蛋液，慢慢推动，凝固后关火']],ok:'虾仁全部变红，蛋液全部凝固'},
  shr:{n:'虾仁炒杂菜',s:'B',v:'灶',q:2,m:9,ing:{shr:150,wok:300},sea:['oil','soy','oys'],st:[
-  ['锅中放 [2 勺油]，大火炒 {shr} 冷冻虾仁至变红，无需解冻'],['加 {wok} 冷冻炒菜包，炒 5 分钟'],['加 [1 勺生抽]、[1 勺蚝油]，翻炒均匀']],ok:'虾仁全部变红，锅中没有积水'}
+  ['锅中放 [2 勺油]，大火炒 {shr} 冷冻虾仁至变红，无需解冻'],['加 {wok} 冷冻炒菜包，炒 5 分钟'],['加 [1 勺生抽]、[1 勺蚝油]，翻炒均匀']],ok:'虾仁全部变红，锅中没有积水'},
+ bbro:{n:'黑椒牛肉西兰花',s:'A',v:'灶',q:2,m:9,ing:{beef:150,brof:250},sea:['oil','soy','oys','pep'],st:[
+  ['锅中放 [1 勺油]，大火炒 {beef} 牛肉条至全部变色，约 3 分钟，盛出'],['{brof} 冷冻西兰花下锅，无需解冻，加 [3 勺水]，加盖焖',5],['倒回牛肉，加 [2 勺生抽]、[1 勺蚝油]、[1 小勺黑胡椒]，翻炒均匀']],ok:'牛肉没有红色，西兰花热透即可'},
+ mbean:{n:'肉末豆角',s:'A',v:'灶',q:2,m:7,ing:{mince:150,bean:250},sea:['oil','soy'],st:[
+  ['锅中放 [1 勺油]，大火将 {mince} 肉末炒散，至没有粉色'],['加 {bean} 冷冻豆角，无需解冻，加 [2 勺生抽]、[半碗水]，加盖中火焖',10]],ok:'豆角完全变软，没有生味；没熟的豆角不能吃'},
+ mtom:{n:'番茄肉末',s:'A',v:'灶',q:2,m:7,ing:{mince:150,tcan:200,corn:75},sea:['oil','soy','sug'],st:[
+  ['锅中放 [1 勺油]，大火将 {mince} 肉末炒散，至没有粉色'],['加 {tcan} 番茄罐头、{corn} 沥干的玉米、[1 勺生抽]、[1 勺糖]，中火煮',8]],ok:'汤汁变稠即可'},
+ ckim:{n:'泡菜炒鸡肉',s:'A',v:'灶',q:2,m:9,ing:{strip:180,kim:120},sea:['oil','soy','sug'],st:[
+  ['锅中放 [2 勺油]，大火炒 {strip} 鸡肉条至完全变白，约 5 分钟'],['加 {kim} 韩式泡菜、[1 勺生抽]、[1 小勺糖]，炒 3 分钟']],ok:'最厚的鸡肉切开没有粉色即可出锅'},
+ dric:{n:'鸡腿玉米焖饭',s:'A',v:'电饭煲',q:3,m:4,pot:1,ing:{rw:80,drum:200,corn:75},sea:['soy','oys'],st:[
+  ['{rw} 大米洗净放入电饭煲，水比平时略少'],['铺上 {drum} 鸡小腿和 {corn} 沥干的玉米'],['加 [3 勺生抽]、[1 勺蚝油]，不用搅拌，按煮饭键',45]],ok:'鸡腿最厚处切开没有血水；还有血水就再焖 10 分钟'},
+ mric:{n:'肉末豆角焖饭',s:'A',v:'电饭煲',q:3,m:4,pot:1,ing:{rw:80,mince:130,bean:100},sea:['soy','oys','oil'],st:[
+  ['{rw} 大米洗净放入电饭煲，水比平时略少'],['铺上 {bean} 冷冻豆角，再将 {mince} 肉末捏散撒在上面'],['加 [3 勺生抽]、[1 勺蚝油]、[1 勺油]，不用搅拌，按煮饭键',45]],ok:'肉末没有粉色，豆角变软，拌匀即可'},
+ cod:{n:'番茄鳕鱼',s:'B',v:'灶',q:2,m:4,ing:{cod:150,tcan:200,pea:80},sea:['oil','salt','sug'],st:[
+  ['锅中放 [1 勺油]、{tcan} 番茄罐头、[1 勺糖]、[半小勺盐]，烧开'],['放入 {cod} 冷冻鳕鱼和 {pea} 冷冻豌豆，无需解冻，加盖中小火煮',15,'鱼翻面']],ok:'鱼肉用筷子能拨散，中心热透'},
+ ball:{n:'番茄肉丸',s:'B',v:'灶',q:2,m:4,ing:{ball:150,tcan:200,pea:100},sea:['soy','sug'],st:[
+  ['{tcan} 番茄罐头倒入锅中，加 [半碗水]、[1 勺生抽]、[1 勺糖]，烧开'],['加 {ball} 冷冻肉丸和 {pea} 冷冻豌豆，无需解冻，加盖中火煮',12,'翻动几下']],ok:'肉丸切开，中心热透、没有粉色'},
+ cshr:{n:'咖喱虾仁',s:'B',v:'灶',q:3,m:6,ing:{shr:130,wok:250},sea:['cur'],st:[
+  ['{wok} 冷冻炒菜包放入锅中，加水至刚好没过，烧开'],['加 {shr} 冷冻虾仁，无需解冻，中火煮',6],['关火，放入 [3 人份咖喱块] 搅至融化，再小火煮 2 分钟']],ok:'虾仁全部变红，汤汁变稠'},
+ pshr:{n:'黑椒虾仁彩椒',s:'B',v:'炸锅',q:2,m:5,ing:{shr:150,pap:150},sea:['soy','oil','pep'],st:[
+  ['{pap} 彩椒去籽，切大块'],['加 {shr} 冷冻虾仁，无需解冻，加 [1 勺生抽]、[1 勺油]、[1 小勺黑胡椒]，拌匀'],['放入空气炸锅，190 °C',13,'虾仁和彩椒翻面']],ok:'虾仁全部变红，切开不透明'},
+ ctofu:{n:'孜然豆腐西兰花',s:'B',v:'炸锅',q:2,m:4,ing:{tofu:200,brof:200},sea:['soy','oil','cum'],st:[
+  ['{tofu} 豆腐掰成块，加 [2 勺生抽]、[2 勺油]、[1 勺孜然]，轻轻拌匀'],['放入空气炸锅，200 °C',15,'豆腐翻面'],['加 {brof} 冷冻西兰花，无需解冻，继续 200 °C',8]],ok:'豆腐表面金黄即可'},
+ lpot:{n:'腊肠土豆',s:'B',v:'炸锅',q:2,m:6,ing:{lap:80,spot:250},sea:['oil','pep'],st:[
+  ['{spot} 小土豆洗净，带皮对半切开，加 [1 勺油]、[半小勺黑胡椒]，拌匀'],['放入空气炸锅，200 °C',18,'土豆翻面'],['{lap} 腊肠剪成小段放入，继续 180 °C',10]],ok:'土豆能扎透，腊肠热透即可'},
+ ktofu:{n:'泡菜豆腐锅',s:'B',v:'灶',q:2,m:6,ing:{kim:150,tofu:200,ei:1},sea:['oil','soy'],st:[
+  ['锅中放 [1 勺油]，中火将 {kim} 韩式泡菜炒 1 分钟'],['{tofu} 豆腐掰成块下锅，加 [两碗水]、[1 勺生抽]，中火煮',8],['打入 {ei} 鸡蛋，加盖再煮',4]],ok:'蛋白凝固即可'},
+ tsoup:{n:'番茄豆腐蛋汤',s:'B',v:'灶',q:2,m:6,ing:{tcan:200,tofu:200,ei:1},sea:['soy','salt'],st:[
+  ['{tcan} 番茄罐头倒入锅中，加 [两碗水]、[1 勺生抽]、[半小勺盐]，烧开'],['{tofu} 豆腐掰成块下锅，中火煮',5],['{ei} 鸡蛋打散，慢慢淋入，蛋花浮起后关火']],ok:'蛋花全部凝固即可'}
 };
 var QUICK={
  dump:{n:'水饺',q:1,m:3,ing:{dum:350},sea:[],st:[
@@ -54,6 +82,14 @@ var QUICK={
  nood:{n:'鸡蛋青菜面',q:1,m:5,ing:{nud:100,ei:2,wok:150},sea:['soy','oil','salt'],st:[
   ['水烧开，下 {nud} 挂面和 {wok} 冷冻炒菜包，煮',5],['打入 {ei} 鸡蛋，再煮',3],['加 [2 勺生抽]、[1 小勺油]、[少许盐]']],ok:'蛋白凝固即可'},
  rice:{n:'蛋炒饭',q:1,m:7,ing:{ei:2,pea:80},sea:['oil','soy'],st:[
-  ['锅中放 [2 勺油]，大火将 {ei} 鸡蛋炒散'],['加一碗剩饭和 {pea} 冷冻豌豆，压散，炒 4 分钟'],['加 [1 勺生抽]，翻炒均匀']],ok:'饭粒分开即可出锅'}
+  ['锅中放 [2 勺油]，大火将 {ei} 鸡蛋炒散'],['加一碗剩饭和 {pea} 冷冻豌豆，压散，炒 4 分钟'],['加 [1 勺生抽]，翻炒均匀']],ok:'饭粒分开即可出锅'},
+ tnood:{n:'番茄鸡蛋面',q:1,m:5,ing:{nud:100,tcan:200,ei:2},sea:['oil','salt'],st:[
+  ['{tcan} 番茄罐头倒入锅中，加 [两碗水]、[1 勺油]、[半小勺盐]，烧开'],['下 {nud} 挂面，煮',5],['打入 {ei} 鸡蛋，再煮',3]],ok:'蛋白凝固即可'},
+ ram:{n:'鸡蛋方便面',q:1,m:3,ing:{ram:1,ei:2,wok:150},sea:[],st:[
+  ['水烧开，下 {wok} 冷冻炒菜包，煮',3],['下 {ram} 方便面和料包，打入 {ei} 鸡蛋，煮',4]],ok:'蛋白凝固即可'},
+ cake:{n:'炒年糕',q:1,m:7,ing:{cake:200,wok:150,ei:2},sea:['oil','soy','oys'],st:[
+  ['{cake} 年糕片和 {wok} 冷冻炒菜包放入锅中，加 [半碗水]、[1 勺油]，加盖中火焖',5],['推到一边，打入 {ei} 鸡蛋炒散'],['加 [1 勺生抽]、[1 勺蚝油]，翻炒均匀']],ok:'年糕变软，水收干即可'},
+ tuna:{n:'金枪鱼拌饭',q:1,m:3,ing:{tuna:1,corn:75},sea:['soy'],st:[
+  ['一碗剩饭用微波炉热透'],['加 {tuna} 沥干的金枪鱼、{corn} 沥干的玉米、[1 勺生抽]，拌匀']],ok:'米饭要热透再拌'}
 };
 if(typeof module!=='undefined') module.exports={ING:ING,AISLE:AISLE,MEAT:MEAT,HOME:HOME,KIND:KIND,RECIPES:RECIPES,QUICK:QUICK};
