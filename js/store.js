@@ -40,9 +40,9 @@ function sugOf(p){ var h=histOf(p.n),W=null,last=h.length?topW(workSets(h[h.leng
 function dayById(id){ return S.days.filter(function(d){return d.id===id;})[0]; }
 function lastLog(){ return S.log[S.log.length-1]; }
 function restDay(){ var L=lastLog(); if(!L) return ''; var d=diffD(L.date,today()); return d===0?'done':d<S.set.gap?'rest':''; }
-// 按“隔几天练一次”推算哪天练什么
-function trainMap(from,to){ var o={},L=lastLog(),i=S.next,d; if(!S.days.length) return o; S.log.forEach(function(x){ if(x.date>=from&&x.date<=to) o[x.date]=x.name; });
-  d=L?addD(L.date,S.set.gap):today(); if(d<today()) d=today(); for(;d<=to;d=addD(d,S.set.gap)){ o[d]=S.days[i%S.days.length].name; i++; } return o; }
+// 从下次训练起，按顺序和“隔几天练一次”往后排：日期 → 训练日。提前练、晚练，后面自动顺延
+function planMap(to){ var o={},L=lastLog(),i=S.next,t=today(),d; if(!S.days.length) return o; if(S.run&&dayById(S.run.day)){ o[t]=dayById(S.run.day); i=S.days.indexOf(o[t])+1; d=addD(t,S.set.gap); } else{ d=L?addD(L.date,S.set.gap):t; if(d<t) d=t; }
+  for(;d<=to;d=addD(d,S.set.gap)){ o[d]=S.days[i%S.days.length]; i++; } return o; }
 // 最近一次测了体脂的记录
 function fatNow(){ for(var i=S.bw.length-1;i>=0;i--) if(S.bw[i].f) return S.bw[i]; return null; }
 function lean(e){ return e.w*(1-e.f/100); }

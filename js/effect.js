@@ -28,6 +28,9 @@ function strength(log,today,find){
   var o={}; for(k in g) o[k]=g[k].reduce(function(a,b){return a+b;},0)/g[k].length; return o;
 }
 // 照现在的计划，每个部位一周练几组
+// 这次主要练哪里，最多两个字：组数最多的部位，第二多的够它一半也写上。q 是 [[肌肉, 组数]]
+var GS={'手臂':'臂','核心':'腹'};
+function partsOf(q){ var c={},K; q.forEach(function(x){ var g=grpOf(x[0]); if(g&&x[1]) c[g]=(c[g]||0)+x[1]; }); K=Object.keys(GRP).filter(function(g){return c[g];}).sort(function(a,b){return c[b]-c[a];}); return K.slice(0,K[1]&&c[K[1]]>=c[K[0]]/2?2:1).map(function(g){return GS[g]||g;}).join(''); }
 function planWeek(days,gap,find){ var o={},g; for(g in GRP) o[g]=0; if(!days.length) return o; days.forEach(function(d){ d.ex.forEach(function(p){ g=grpOf(find(p.n).m); if(g) o[g]+=p.s; }); }); for(g in o) o[g]=o[g]*7/(days.length*gap); return o; }
 // 一个训练日的肌肉恢复了多少，按组数加权
 function ready(day,rec,find){ var a=0,b=0; day.ex.forEach(function(p){ var m=find(p.n).m,r=rec[m]; a+=p.s*(r?r.p:1); b+=p.s; }); return b?a/b:null; }
@@ -62,4 +65,4 @@ function hints(S,t,find,stepOf){
   var P=planWeek(S.days,S.set.gap,find); if(S.days.length) for(k in GRP) if(P[k]<setGoal(S,k)*.8) ok({id:'lo:'+k,t:k+'每周约 '+Math.round(P[k])+' 组，目标 '+setGoal(S,k),lb:'添加动作',a:'addFor:'+encodeURIComponent(k)});
   return o;
 }
-if(typeof module!=='undefined') module.exports={exGain:exGain,planWeek:planWeek,ready:ready,hints:hints,wkGoal:wkGoal,setGoal:setGoal,serieE:serieE,CARDIO:CARDIO,kcalLift:kcalLift,kcalCardio:kcalCardio,bwAt:bwAt,recovery:recovery,strength:strength,liftGoal:liftGoal,weightTrend:weightTrend,rateBand:rateBand,weekStat:weekStat,streak:streak,stuck:stuck,monday:monday,slope:slope,PROT:PROT,RICE:RICE};
+if(typeof module!=='undefined') module.exports={partsOf:partsOf,exGain:exGain,planWeek:planWeek,ready:ready,hints:hints,wkGoal:wkGoal,setGoal:setGoal,serieE:serieE,CARDIO:CARDIO,kcalLift:kcalLift,kcalCardio:kcalCardio,bwAt:bwAt,recovery:recovery,strength:strength,liftGoal:liftGoal,weightTrend:weightTrend,rateBand:rateBand,weekStat:weekStat,streak:streak,stuck:stuck,monday:monday,slope:slope,PROT:PROT,RICE:RICE};
